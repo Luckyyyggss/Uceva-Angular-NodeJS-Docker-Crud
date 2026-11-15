@@ -17,7 +17,7 @@ export class GradeController {
   getGradeById = (req: Request, res: Response): void => {
     const id = Number(req.params.id);
     this.gradeService.getGradeById(id)
-      .then((grade) => res.status(200).json(grade))
+      .then((grade) => grade ? res.status(200).json(grade) : res.status(404).json({ error: "No existe una calificación con ese id" }))
       .catch((error) => HandleError.error(error, res));
   };
 

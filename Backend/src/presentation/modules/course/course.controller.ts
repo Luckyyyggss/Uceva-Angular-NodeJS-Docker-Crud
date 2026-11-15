@@ -17,7 +17,7 @@ export class CourseController {
     getCourseById = (req: Request, res: Response): void => {
         const id = Number(req.params.id);
         this.courseService.getCourseById(id)
-        .then((course) => res.status(200).json(course))
+        .then((course) => course ? res.status(200).json(course) : res.status(404).json({ error: "No existe un curso con ese id" }))
         .catch((error) => HandleError.error(error, res));
     }
 

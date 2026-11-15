@@ -1,3 +1,6 @@
+-- Limpia las tablas para poder ejecutar el seed varias veces sin errores
+TRUNCATE TABLE calificaciones, students, courses, horarios RESTART IDENTITY;
+
 INSERT INTO students (
     id,
     name,

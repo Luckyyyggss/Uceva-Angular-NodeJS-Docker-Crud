@@ -17,7 +17,7 @@ export class StudentController {
   getStudentById = (req: Request, res: Response): void => {
     const id = Number(req.params.id);
     this.studentService.getStudentById(id)
-    .then((student) => res.status(200).json(student))
+    .then((student) => student ? res.status(200).json(student) : res.status(404).json({ error: "No existe un estudiante con ese id" }))
     .catch((error) => HandleError.error(error, res));
   }
 

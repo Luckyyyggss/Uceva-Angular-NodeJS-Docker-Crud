@@ -19,7 +19,7 @@ export class GradeService {
     public async createGrade(grade: CreateCalificaciones): Promise<calificaciones> {
         const existingGrade = await this.getGradeById(grade.id);
         if (existingGrade) {
-            throw CustomError.internalServer(`Ya existe una calificación con ese id`);
+            throw CustomError.conflict(`Ya existe una calificación con ese id`);
         }
         const sql = `
             INSERT INTO calificaciones (
@@ -54,7 +54,7 @@ export class GradeService {
     ): Promise<calificaciones> {
         const existingGrade = await this.getGradeById(id);
         if (!existingGrade) {
-            throw CustomError.internalServer(`No existe una calificación con ese id`);
+            throw CustomError.notFound(`No existe una calificación con ese id`);
         }
         const sql = `
             UPDATE calificaciones
@@ -85,7 +85,7 @@ export class GradeService {
     public async deleteGrade(id: number): Promise<boolean> {
         const existingGrade = await this.getGradeById(id);
         if (!existingGrade) {
-            throw CustomError.internalServer(`No existe una calificación con ese id`);
+            throw CustomError.notFound(`No existe una calificación con ese id`);
         }
         const sql = `
             DELETE FROM calificaciones

@@ -49,7 +49,7 @@ export class CourseService {
     ): Promise<Course> {
         const existingCourse = await this.getCourseById(id);
         if(!existingCourse) {
-            throw CustomError.internalServer(`No existe un curso con ese id`);
+            throw CustomError.notFound(`No existe un curso con ese id`);
         }
         const sql = `
             UPDATE courses
@@ -80,7 +80,7 @@ export class CourseService {
     public async deleteCourse(id: number): Promise<boolean> {
         const existingCourse = await this.getCourseById(id);
         if(!existingCourse) {
-            throw CustomError.internalServer(`No existe un curso con ese id`);
+            throw CustomError.notFound(`No existe un curso con ese id`);
         }
         const sql = `
             DELETE FROM courses

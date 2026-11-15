@@ -19,7 +19,7 @@ export class StudentService {
     public async createStudent(student: CreateStudent): Promise<Student> {
         const existingStudent = await this.getStudentById(student.id);
         if(existingStudent) {
-            throw CustomError.internalServer(`Ya existe un estudiante con ese id`);
+            throw CustomError.conflict(`Ya existe un estudiante con ese id`);
         }
         const sql = `
             INSERT INTO students (
@@ -58,7 +58,7 @@ export class StudentService {
     ): Promise<Student> {
         const existingStudent = await this.getStudentById(id);
         if(!existingStudent) {
-            throw CustomError.internalServer(`No existe un estudiante con ese id`);
+            throw CustomError.notFound(`No existe un estudiante con ese id`);
         }
         const sql = `
             UPDATE students
@@ -93,7 +93,7 @@ export class StudentService {
     public async deleteStudent(id: number): Promise<boolean> {
         const existingStudent = await this.getStudentById(id);
         if(!existingStudent) {
-            throw CustomError.internalServer(`No existe un estudiante con ese id`);
+            throw CustomError.notFound(`No existe un estudiante con ese id`);
         }
         const sql = `
             DELETE FROM students
