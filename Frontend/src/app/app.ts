@@ -11,5 +11,8 @@ import { NavbarItem } from './modules/shared/interfaces/navbar';
 export class App {
   navbarItems: NavbarItem[] = [
     { title: 'Students', url: '/students' },
+    { title: 'Courses', url: '/courses' },
+    { title: 'Horarios', url: '/horarios' },
+    { title: 'Calificaciones', url: '/calificaciones' },
   ];
 }
